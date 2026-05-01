@@ -1,0 +1,43 @@
+{
+  "name": "network-rescue",
+  "owner": {
+    "name": "postyizhan"
+  },
+  "description": "Detects network access failures (npm/pip/git/docker timeouts, DNS issues) during Claude Code sessions and proposes the right China-friendly mirror swap or proxy configuration. Cross-platform.",
+  "version": "0.1.0",
+  "repository": "https://github.com/postyizhan/network-rescue",
+  "license": "MIT",
+  "plugins": [
+    {
+      "name": "network-rescue",
+      "description": "Recognize network failures and propose mirror or proxy fixes. Use when ECONNRESET / ETIMEDOUT / Could not resolve host appears during npm install / pip install / git clone / docker pull.",
+      "source": "./",
+      "version": "0.1.0",
+      "author": {
+        "name": "postyizhan"
+      },
+      "keywords": [
+        "network",
+        "mirror",
+        "proxy",
+        "china",
+        "npm",
+        "npmmirror",
+        "taobao",
+        "pip",
+        "tuna",
+        "aliyun",
+        "ustc",
+        "git",
+        "github",
+        "ghproxy",
+        "kkgithub",
+        "docker",
+        "daocloud",
+        "ECONNRESET",
+        "ETIMEDOUT"
+      ],
+      "category": "developer-tools"
+    }
+  ]
+}

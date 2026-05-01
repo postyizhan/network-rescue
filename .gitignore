@@ -1,0 +1,28 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# User-local config — NEVER commit (contains user proxy port + mirror prefs)
+.network-rescue.yml
+network-rescue.yml
+
+# Build / temp
+*.log
+tmp/
+.tmp/
+
+# Node (in case scripts ever introduce tooling)
+node_modules/
+
+# Claude Code per-session / per-user state — never commit
+.claude/
+
+# pnpm local install pollution (don't commit — was created when running 'pnpm install -g' from this dir)
+package.json
+pnpm-lock.yaml
