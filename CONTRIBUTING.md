@@ -18,13 +18,15 @@ PRs that touch any of the above will be closed without merge. Feel free to discu
 
 ## How to propose a new mirror
 
-Mirror lifecycles are volatile (the docker mirror collapse in 2024-06 is the cautionary tale). Mirror tables live inline in `skills/network-rescue/SKILL.md` (per-section: §npm / §pip / §git / §docker). To propose adding or removing a mirror:
+Mirror lifecycles are volatile (the docker mirror collapse in 2024-06 is the cautionary tale). The skill deliberately keeps **one canonical primary** per section (§npm / §pip / §git / §docker) and, for the volatile sets (GitHub proxies, Docker mirrors), points at a **live status source** (`ghproxy.link`, `dongyubin/DockerHub`) rather than enumerating domains that go stale. A capable model already knows the well-known mirror URLs — the skill's job is recognition, safety discipline, and freshness, not being a mirror catalog.
+
+To propose changing a mirror:
 
 1. Open an issue with the mirror URL and a reproducible `curl --head --max-time 5` (or `curl --max-time 5 -o /dev/null -w '%{http_code} %{time_total}s\n' <url>`) showing the current status.
-2. For additions, wait at least one week of stable response before PR — we are guarding against flash-in-the-pan deployments.
-3. Open a PR editing the relevant inline mirror table in `SKILL.md`. Keep tables small (3 entries per section is a soft ceiling) — if a section grows past that, the right move is to split into a `references/mirror_catalog_*.md` file rather than grow the inline table.
+2. For a new **primary**, wait at least one week of stable response before PR — we guard against flash-in-the-pan deployments.
+3. Prefer a live-status pointer over a long inline table. Only change the canonical primary if the current one is consistently failing; don't grow a section into a list of alternates the model can already supply.
 
-If a mirror has died, same path: open an issue with the failing `curl`, then PR the SKILL.md table to drop or annotate the entry.
+If a mirror has died, same path: open an issue with the failing `curl`, then PR `SKILL.md` to swap the primary or update the pointer.
 
 ## Why this scope
 
